@@ -23,6 +23,10 @@ internal static class SerializerOptions
 
     internal static JsonSerializerOptions SerializeIndented { get; } = CreateSerialize(writeIndented: true);
 
+    internal static JsonSerializerOptions SchemaSerializeCompact { get; } = CreateSchemaSerialize(writeIndented: false);
+
+    internal static JsonSerializerOptions SchemaSerializeIndented { get; } = CreateSchemaSerialize(writeIndented: true);
+
     #region private
 
     private static JsonSerializerOptions CreateSerialize(bool writeIndented)
@@ -42,6 +46,26 @@ internal static class SerializerOptions
         }
 
         options.Converters.Add(new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false));
+        return options;
+    }
+
+    private static JsonSerializerOptions CreateSchemaSerialize(bool writeIndented)
+    {
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = writeIndented,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver
+            {
+                Modifiers = { SchemaSerialization.Apply },
+            },
+        };
+
+        if (writeIndented)
+        {
+            options.NewLine = "\n";
+        }
+
         return options;
     }
 

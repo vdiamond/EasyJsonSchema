@@ -1,7 +1,7 @@
 namespace EasyJsonSchema;
 
 /// <summary>
-/// Validates JSON objects, checks schema documents, deserializes stored JSON, generates schemas, and writes objects.
+/// Validates JSON objects, checks schema documents, deserializes stored JSON, generates schemas, writes objects, and writes schema objects.
 /// </summary>
 public interface IEasyJsonSchema
 {
@@ -82,4 +82,14 @@ public interface IEasyJsonSchema
     /// <param name="writeIndented"><see langword="false"/> writes compact JSON. <see langword="true"/> indents with two spaces and a line feed.</param>
     /// <returns><see langword="true"/> when the JSON is written and passes the generated schema.</returns>
     bool Serialize<T>(T value, out string json, out string error, bool writeIndented = false);
+
+    /// <summary>
+    /// Writes <paramref name="schema"/> as schema JSON and checks it with <see cref="ValidateEasyJsonSchema"/>.
+    /// A null schema returns <see langword="false"/> with <c>$: schema is null</c>. On failure <paramref name="errorOrSchema"/> is the error; on success it is the schema JSON. Never throws.
+    /// </summary>
+    /// <param name="schema">The schema object to write. A null schema is a developer fault.</param>
+    /// <param name="errorOrSchema">The schema JSON when writing succeeds; otherwise the error.</param>
+    /// <param name="writeIndented"><see langword="false"/> writes compact JSON. <see langword="true"/> indents with two spaces and a line feed.</param>
+    /// <returns><see langword="true"/> when the JSON is written and passes schema validation.</returns>
+    bool SerializeEasyJsonSchema(EasyJsonSchema schema, out string errorOrSchema, bool writeIndented = false);
 }

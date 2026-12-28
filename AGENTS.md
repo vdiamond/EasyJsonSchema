@@ -1,6 +1,6 @@
 # EasyJsonSchema
 
-EasyJsonSchema is a .NET class library that validates a JSON object against the EasyJsonSchema format. It uses `System.Text.Json` and the BCL only. Behavior follows EasyJsonSchema specification v23 (approved 2026-11-22). That specification document is not in this repository. The library project sets `IsPackable` to false. There is no application to run: `src/EasyJsonSchema/EasyJsonSchema.csproj` is a class library (`OutputType` is `Library`).
+EasyJsonSchema is a .NET class library that validates a JSON object against the EasyJsonSchema format. It uses `System.Text.Json` and the BCL only. Behavior follows EasyJsonSchema specification v24 (approved 2026-12-28). `SerializeEasyJsonSchema` writes a schema object as schema JSON. That specification document is not in this repository. The library project sets `IsPackable` to false. There is no application to run: `src/EasyJsonSchema/EasyJsonSchema.csproj` is a class library (`OutputType` is `Library`).
 
 Development happens only through Victor and Cursor agents.
 
@@ -13,7 +13,7 @@ dotnet build EasyJsonSchema.slnx
 dotnet test EasyJsonSchema.slnx
 ```
 
-Both commands succeed. `dotnet test` runs the xUnit project `tests/EasyJsonSchema.Tests` (129 tests). There is no runnable project, so there is no `dotnet run` command.
+Both commands succeed. `dotnet test` runs the xUnit project `tests/EasyJsonSchema.Tests` (136 tests). There is no runnable project, so there is no `dotnet run` command.
 
 ## Layout
 
@@ -50,5 +50,5 @@ What the code does today:
 - Secrets. Do not put secrets in source or in committed configuration. This repository has none.
 - Generated output: `bin/`, `obj/`, `TestResults/`, and the XML documentation file written next to the assembly.
 - The public API (`IEasyJsonSchema`, `EasyJsonSchemaService`, `EasyJsonSchema`, `PropertyDef`) unless Victor asks. AgentConnect consumes this repository as a submodule.
-- Specification behavior. The v23 document is not in this repository.
+- Specification behavior. The v24 document is not in this repository.
 - Package references on the library. It is limited to the BCL and `System.Text.Json`.

@@ -1,6 +1,6 @@
 # Test traceability
 
-EasyJsonSchema specification v23, section 11. T-11 and T-28 are retired and are not implemented. Each active T-ID, through T-127, has a test method whose name starts with `Tnn_`.
+EasyJsonSchema specification v24, section 11. T-11 and T-28 are retired and are not implemented. Each active T-ID, through T-134, has a test method whose name starts with `Tnn_`.
 
 | Test | Method prefix | Requirements and rules |
 |---|---|---|
@@ -129,5 +129,12 @@ EasyJsonSchema specification v23, section 11. T-11 and T-28 are retired and are 
 | T-125 | `T125_` | FR-19, FR-25, D6. Public get and set, or init |
 | T-126 | `T126_` | FR-25, FR-19. Serialize uses the generation check |
 | T-127 | `T127_` | D6, D7, FR-7, FR-22. Escaped data keys |
+| T-128 | `T128_` | FR-26, FR-13, FR-17. Schema serialization round trip |
+| T-129 | `T129_` | FR-26. Fields left out when unset |
+| T-130 | `T130_` | FR-26, FR-24. Compact and indented schema JSON |
+| T-131 | `T131_` | FR-26, 4.1. Null schema |
+| T-132 | `T132_` | FR-26, 4.3, FR-23. Invalid schema objects |
+| T-133 | `T133_` | FR-26, 4.1, 4.3. Invalid nested schema objects |
+| T-134 | `T134_` | FR-26, FR-19, FR-17. Generated schema round trip |
 
 `Nfr5_HotPathBenchmark_IsReported` reports the hot-path measurement for NFR-5. It is a report, not a pass/fail gate. The success path stays at 0 allocated bytes per operation. `ScalarRangesAndMetadata_AreAccepted` covers the rest of the section 5.2 numeric ranges and the optional schema fields. `Section11TestMethods_ExistForActiveTestIds` checks that every active T-ID has a method.

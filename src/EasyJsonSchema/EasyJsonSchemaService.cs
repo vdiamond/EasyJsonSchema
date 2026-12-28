@@ -1,7 +1,7 @@
 namespace EasyJsonSchema;
 
 /// <summary>
-/// Validates JSON objects, checks schema documents, deserializes stored JSON, generates schemas, and writes objects.
+/// Validates JSON objects, checks schema documents, deserializes stored JSON, generates schemas, writes objects, and writes schema objects.
 /// </summary>
 public sealed class EasyJsonSchemaService : IEasyJsonSchema
 {
@@ -164,6 +164,12 @@ public sealed class EasyJsonSchemaService : IEasyJsonSchema
     public bool Serialize<T>(T value, out string json, out string error, bool writeIndented = false)
     {
         return ObjectSerializer.TrySerialize(value, writeIndented, out json, out error);
+    }
+
+    /// <inheritdoc />
+    public bool SerializeEasyJsonSchema(EasyJsonSchema schema, out string errorOrSchema, bool writeIndented = false)
+    {
+        return SchemaObjectSerializer.TrySerialize(schema, writeIndented, out errorOrSchema);
     }
 
     #region private
