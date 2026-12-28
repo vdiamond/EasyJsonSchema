@@ -2,7 +2,7 @@
 
 EasyJsonSchema is a .NET class library that validates a JSON object against a small schema format. It is aimed at the request path that checks a body before storing the original bytes.
 
-The behavior is defined by **EasyJsonSchema specification v23** (approved 2026-11-22). That document is not in this repository.
+The behavior is defined by **EasyJsonSchema specification v24** (approved 2026-12-28). That document is not in this repository.
 
 Agent guidance is in [AGENTS.md](AGENTS.md).
 
@@ -56,7 +56,7 @@ The class and the namespace share the name `EasyJsonSchema`. Refer to the docume
 
 `ValidateJsonObject` reads the JSON once and returns the first error. It does not throw for a schema that has already passed `ValidateEasyJsonSchema`. `Deserialize<T>` is for stored JSON and does not validate.
 
-`GenerateEasyJsonSchema` writes compact JSON unless `writeIndented` is true. `Serialize<T>` writes a .NET object as JSON, with C# enums as names, and returns it only when that JSON passes the schema generated for the type.
+`GenerateEasyJsonSchema` writes compact JSON unless `writeIndented` is true. `Serialize<T>` writes a .NET object as JSON, with C# enums as names, and returns it only when that JSON passes the schema generated for the type. `SerializeEasyJsonSchema` writes an `EasyJsonSchema` object as schema JSON and returns it only when that JSON passes `ValidateEasyJsonSchema`.
 
 ## License
 
